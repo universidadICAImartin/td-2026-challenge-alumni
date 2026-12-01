@@ -31,6 +31,6 @@ jobs:
         CLOUDSDK_CONTAINER_USE_APPLICATION_DEFAULT_CREDENTIALS: true
       run: |
         gcloud container clusters get-credentials $GKE_CLUSTER --zone $GKE_ZONE --project $PROJECT_ID
-        kubectl apply -f k8s/
+        kubectl apply -f k8s/frontend-deployment.yml
         kubectl rollout status deployment/frontend-td-app --timeout=120s
         kubectl get all
