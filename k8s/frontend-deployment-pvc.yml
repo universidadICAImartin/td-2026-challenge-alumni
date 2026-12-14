@@ -13,7 +13,7 @@ spec:
         app: frontend-td-app
     spec:
       containers:
-      - name: 
+      - name: frontend-td-app
         image: ngnix:latest 
         env:
         - name: PROFESOR
