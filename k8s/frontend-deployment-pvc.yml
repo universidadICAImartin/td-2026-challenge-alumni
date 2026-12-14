@@ -1,30 +1,30 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: 
+  name: frontend-td-app
 spec:
-  replicas: 
+  replicas: 1
   selector:
     matchLabels:
-      app:   
+      app: frontend-td-app  
   template:
     metadata:
       labels:
-        app: 
+        app: frontend-td-app
     spec:
       containers:
       - name: 
-        image: 
+        image: ngnix:latest 
         env:
-        - name: 
-          valueFrom:
+        - name: PROFESOR
+          valueFrom: 
             configMapKeyRef:
-              name: 
-              key: 
+              name: app-td-config
+              key: PROFESOR
         volumeMounts:
-        - name: 
-          mountPath:         
+        - name: frontend-td-app-pvc
+          mountPath: /usr/share/nginx/html        
       volumes:
-        - name: 
+        - name: frontend-td-app-pvc
           persistentVolumeClaim:
-            claimName: 
+            claimName: frontend-td-app-pvc
