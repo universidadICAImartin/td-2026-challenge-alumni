@@ -25,6 +25,8 @@ jobs:
     - name: Deploy to GKE
       run: |
         gcloud container clusters get-credentials $GKE_CLUSTER --zone $GKE_ZONE
-        kubectl apply -f k8s/frontend-deployment.yml
+        kubectl apply -f k8s/app-config.yml
+        kubectl apply -f k8s/frontend-pvc.yml
+        kubectl apply -f k8s/frontend-deployment-pvc.yml
         kubectl cp index.html $(kubectl get pods -l app=frontend-td-app -o jsonpath="{.items[0].metadata.name}"):/usr/share/nginx/html/index.html
         
